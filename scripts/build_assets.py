@@ -38,8 +38,14 @@ THEMES = {
 HERO = dict(
     name="I'm Marsley",
     love=("I love ", "building."),
-    now="Currently building",
-    rotating=["Edyfra.", "Agent Preflight.", "at Codechi.", "always."],
+    rotating=[  # (verb, project) shown one after another
+        ("Currently building", "at Codechi."),
+        ("Built", "Edyfra."),
+        ("Built", "Agent Preflight."),
+        ("Built", "Trivo Kenya."),
+        ("Helped build", "Munchify."),
+        ("Helped build", "Cyzora Pay."),
+    ],
     ticker=["EDYFRA", "AGENT PREFLIGHT", "CODECHI", "TRIVO KENYA", "MUNCHIFY", "CYZORA PAY"],
     badge="ALWAYS BUILDING · ALWAYS BUILDING · ",
 )
@@ -240,21 +246,20 @@ def hero(c):
     b.append(up(.6, f'<text x="40" y="208" font-size="40" font-weight="500" letter-spacing="-1.4" fill="{c["muted"]}">'
                     f'{e(a)}<tspan fill="{c["text"]}">{e(bword)}</tspan></text>'))
 
-    # "Currently building [rotating word]"
-    now_w = measure(HERO["now"] + " ", 30, 500, spacing=-0.8)
-    b.append(up(.8, f'<text x="40" y="268" font-size="30" font-weight="500" letter-spacing="-.8" fill="{c["text"]}">{e(HERO["now"])}</text>'))
-    px, n = 40 + now_w + 4, len(HERO["rotating"])
-    rot = []
-    for k, word in enumerate(HERO["rotating"]):
+    # rotating line: the verb changes with the project
+    n, rot = len(HERO["rotating"]), []
+    for k, (verb, word) in enumerate(HERO["rotating"]):
+        px = 40 + measure(verb + " ", 30, 500, spacing=-0.8) + 4
         ww = measure(word, 28, 700, spacing=-0.6) + 28
-        a0, a1, a2, a3 = k * 100 / n, k * 100 / n + 3, (k + 1) * 100 / n - 3, (k + 1) * 100 / n
+        a0, a1, a2, a3 = k * 100 / n, k * 100 / n + 2, (k + 1) * 100 / n - 2, (k + 1) * 100 / n
         css.append(f"@keyframes w{k}{{0%,{a0:.1f}%{{opacity:0;transform:translateY(44px)}}"
                    f"{a1:.1f}%,{a2:.1f}%{{opacity:1;transform:none}}"
                    f"{a3:.1f}%,100%{{opacity:0;transform:translateY(-44px)}}}}")
-        rot.append(f'<g style="opacity:{1 if k == 0 else 0};animation:w{k} {n * 2.4:.1f}s {EASE} 1.4s infinite">'
+        rot.append(f'<g style="opacity:{1 if k == 0 else 0};animation:w{k} {n * 2.6:.1f}s {EASE} 1.4s infinite">'
+                   f'<text x="40" y="268" font-size="30" font-weight="500" letter-spacing="-.8" fill="{c["text"]}">{e(verb)}</text>'
                    f'<rect x="{px:.1f}" y="236" width="{ww:.1f}" height="46" rx="10" fill="{c["lime"]}"/>'
                    f'<text x="{px + 14:.1f}" y="269" font-size="28" font-weight="700" letter-spacing="-.6" fill="{c["onlime"]}">{e(word)}</text></g>')
-    b.append(up(.9, f'<g clip-path="url(#r)">{"".join(rot)}</g>'))
+    b.append(up(.8, f'<g clip-path="url(#r)">{"".join(rot)}</g>'))
 
     # spinning badge
     b.append(up(.6, f'<g style="transform-box:view-box;transform-origin:{bx}px {by}px;animation:spin 18s linear infinite">'
@@ -278,7 +283,7 @@ def hero(c):
              f'<g transform="translate(24 0)"><g style="animation:tick 26s linear infinite">{band}</g></g>')
     b.append("</g>")
     b.append(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="24" fill="none" stroke="{c["border"]}"/>')
-    label = "I'm Marsley. I love building. Currently building Edyfra, Agent Preflight, at Codechi, always."
+    label = "I'm Marsley. I love building. " + " ".join(f"{v} {w}" for v, w in HERO["rotating"])
     return svg(W, H, label, "".join(css), "".join(b))
 
 

@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" alt="I'm Marsley. I love building. Currently building Edyfra, Agent Preflight, at Codechi, always. Frontend developer at Codechi, founder of Edyfra." width="100%">
+  <img src="assets/hero-light.svg" alt="I'm Marsley. I love building. Currently building at Codechi. Built Edyfra. Built Agent Preflight. Built Trivo Kenya. Helped build Munchify. Helped build Cyzora Pay." width="100%">
 </picture>
 
 <br><br>
