@@ -100,10 +100,12 @@
 
 <br><br>
 
+<p>
 <a href="https://www.marsleymash.space"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/cta-dark.svg">
   <img src="assets/cta-light.svg" alt="Want to know more? marsleymash.space. More projects, and how to reach me." width="100%">
 </picture></a>
+</p>
 
 <p align="center">
   <a href="https://ke.linkedin.com/in/marsley-anunda-840ab82b0">LinkedIn</a> &nbsp;·&nbsp;
