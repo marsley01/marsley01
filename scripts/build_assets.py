@@ -95,7 +95,7 @@ STACK = [
     ("FRONTEND", ["Next.js", "React", "Tailwind CSS", "Framer Motion", "GSAP", "Three.js"]),
     ("BACKEND", ["Node.js", "FastAPI", "Prisma", "Zod", "REST + webhooks"]),
     ("DATA", ["PostgreSQL", "Neon", "Supabase", "Redis", "RLS policies"]),
-    ("PAYMENTS & MESSAGING", ["M-Pesa Daraja", "Stream", "Resend", "Web Push"]),
+    ("PAYMENTS & MESSAGING", ["Stream", "Resend", "Web Push"]),
     ("INFRA", ["Vercel", "Cloudflare", "Google Cloud", "Railway", "GitHub Actions", "Linux"]),
 ]
 
