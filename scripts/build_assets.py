@@ -37,7 +37,7 @@ THEMES = {
 
 HERO = dict(
     kicker="MARSLEY ANUNDA",
-    place="NAIROBI, KE · GMT+3",
+    place="BUILDING NOW",
     name="I'm Marsley",
     love=("I love ", "building."),
     now="Currently building",
@@ -63,8 +63,8 @@ MAJOR = {  # file name: card content
                            "making: leaked keys, tables without RLS, unguarded routes, unsigned payment webhooks.",
                       chips=["TypeScript", "Node.js", "npm"], link="github.com/marsley01"),
     "codechi": dict(num="03", cat="SOFTWARE STUDIO", role="FRONTEND DEVELOPER", name="Codechi",
-                    desc="The software company I work for. A small Nairobi team building web and mobile "
-                         "apps, M-Pesa payments and AI tools for businesses. I build the frontend.",
+                    desc="The software company I work for. A small team building web and mobile apps, "
+                         "M-Pesa payments and AI tools for businesses. I build the frontend.",
                     chips=["Next.js", "React", "Tailwind CSS"], link="codechi.net"),
 }
 
@@ -73,7 +73,7 @@ OTHER = {
                   desc="An online store for phones and laptops. Order on WhatsApp, or pay with M-Pesa or on delivery.",
                   link="trivokenya.store"),
     "munchify": dict(role="TEAM MEMBER", name="Munchify",
-                     desc="Food, groceries and pharmacy essentials delivered around Maseno, paid with M-Pesa.",
+                     desc="Food, groceries and pharmacy essentials delivered to your door, paid with M-Pesa.",
                      link="munchify.co.ke"),
     "cyzora": dict(role="CONTRIBUTOR", name="Cyzora Pay",
                    desc="A payment gateway for Kenyan businesses. One integration covers M-Pesa and more.",
@@ -291,7 +291,7 @@ def hero(c):
     b.append("</g>")
     b.append(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="24" fill="none" stroke="{c["border"]}"/>')
     label = ("I'm Marsley. I love building. Currently building Edyfra, Agent Preflight, at Codechi, always. "
-             "Frontend developer at Codechi, founder of Edyfra. Nairobi, Kenya.")
+             "Frontend developer at Codechi, founder of Edyfra.")
     return svg(W, H, label, "".join(css), "".join(b))
 
 

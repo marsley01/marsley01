@@ -32,7 +32,7 @@
 <td width="50%" valign="middle"><a href="https://codechi.net"><img src="assets/codechi.webp" alt="Scrolling through the Codechi homepage" width="100%"></a></td>
 <td width="50%" valign="middle"><a href="https://codechi.net"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/card-codechi-dark.svg">
-  <img src="assets/card-codechi-light.svg" alt="03 Codechi. Frontend developer. The software company I work for: a small Nairobi team building web and mobile apps, M-Pesa payments and AI tools for businesses." width="100%">
+  <img src="assets/card-codechi-light.svg" alt="03 Codechi. Frontend developer. The software company I work for: a small team building web and mobile apps, M-Pesa payments and AI tools for businesses." width="100%">
 </picture></a></td>
 </tr>
 </table>
@@ -73,7 +73,7 @@
 <a href="https://munchify.co.ke"><img src="assets/munchify.webp" alt="Scrolling through the Munchify homepage" width="100%"></a>
 <a href="https://munchify.co.ke"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/card-munchify-dark.svg">
-  <img src="assets/card-munchify-light.svg" alt="Munchify. Team member. Food, groceries and pharmacy essentials delivered around Maseno, paid with M-Pesa." width="100%">
+  <img src="assets/card-munchify-light.svg" alt="Munchify. Team member. Food, groceries and pharmacy essentials delivered to your door, paid with M-Pesa." width="100%">
 </picture></a>
 </td>
 <td width="33%" valign="top">
