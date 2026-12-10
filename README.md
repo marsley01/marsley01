@@ -95,7 +95,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <img src="assets/stack-light.svg" alt="Languages: TypeScript, Python, SQL, JavaScript. Frontend: Next.js, React, Tailwind CSS, Framer Motion, GSAP, Three.js. Backend: Node.js, FastAPI, Prisma, Zod. Data: PostgreSQL, Supabase, Redis. Payments and messaging: M-Pesa Daraja, Stream, Resend, Web Push. Infra: Vercel, Cloudflare Workers, Railway, GitHub Actions, Linux." width="100%">
+  <img src="assets/stack-light.svg" alt="Languages: TypeScript, Python, SQL, JavaScript. Frontend: Next.js, React, Tailwind CSS, Framer Motion, GSAP, Three.js. Backend: Node.js, FastAPI, Prisma, Zod. Data: PostgreSQL, Neon, Supabase, Redis. Payments and messaging: M-Pesa Daraja, Stream, Resend, Web Push. Infra: Vercel, Cloudflare, Google Cloud, Railway, GitHub Actions, Linux." width="100%">
 </picture>
 
 <br><br>
@@ -106,7 +106,6 @@
 </picture></a>
 
 <p align="center">
-  <a href="https://www.marsleymash.space">marsleymash.space</a> &nbsp;·&nbsp;
   <a href="https://ke.linkedin.com/in/marsley-anunda-840ab82b0">LinkedIn</a> &nbsp;·&nbsp;
   <a href="https://x.com/marsleymash">X</a>
 </p>

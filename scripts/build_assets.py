@@ -36,21 +36,18 @@ THEMES = {
 # ---------------------------------------------------------------- CONTENT
 
 HERO = dict(
-    kicker="MARSLEY ANUNDA",
-    place="BUILDING NOW",
     name="I'm Marsley",
     love=("I love ", "building."),
     now="Currently building",
     rotating=["Edyfra.", "Agent Preflight.", "at Codechi.", "always."],
-    roles="FRONTEND DEVELOPER @ CODECHI   ·   FOUNDER @ EDYFRA",
     ticker=["EDYFRA", "AGENT PREFLIGHT", "CODECHI", "TRIVO KENYA", "MUNCHIFY", "CYZORA PAY"],
     badge="ALWAYS BUILDING · ALWAYS BUILDING · ",
 )
 
-SECTIONS = {  # file name: (number, title, note)
-    "major": ("01", "Major projects", "what I build and run"),
-    "other": ("02", "Other projects", "things I helped build"),
-    "stack": ("03", "What I work with", "what I reach for"),
+SECTIONS = {  # file name: (number, title)
+    "major": ("01", "Major projects"),
+    "other": ("02", "Other projects"),
+    "stack": ("03", "What I work with"),
 }
 
 MAJOR = {  # file name: card content
@@ -97,9 +94,9 @@ STACK = [
     ("LANGUAGES", ["TypeScript", "Python", "SQL", "JavaScript"]),
     ("FRONTEND", ["Next.js", "React", "Tailwind CSS", "Framer Motion", "GSAP", "Three.js"]),
     ("BACKEND", ["Node.js", "FastAPI", "Prisma", "Zod", "REST + webhooks"]),
-    ("DATA", ["PostgreSQL", "Supabase", "Redis", "RLS policies"]),
+    ("DATA", ["PostgreSQL", "Neon", "Supabase", "Redis", "RLS policies"]),
     ("PAYMENTS & MESSAGING", ["M-Pesa Daraja", "Stream", "Resend", "Web Push"]),
-    ("INFRA", ["Vercel", "Cloudflare Workers", "Railway", "GitHub Actions", "Linux"]),
+    ("INFRA", ["Vercel", "Cloudflare", "Google Cloud", "Railway", "GitHub Actions", "Linux"]),
 ]
 
 PREFLIGHT = [  # (indent, mark, text, colour)  mark: "x" fail, "ok" pass
@@ -224,35 +221,28 @@ def window(x, y, w, h, title, c):
 # ---------------------------------------------------------------- BUILDERS
 
 def hero(c):
-    W, H = 880, 440
+    W, H = 880, 390
     b, css = [], ["@keyframes spin{to{transform:rotate(360deg)}}"]
-    bx, by, br = 752, 150, 66  # badge centre and radius
+    bx, by, br = 752, 136, 66  # badge centre and radius
     b.append(f'<defs><clipPath id="p"><rect width="{W}" height="{H}" rx="24"/></clipPath>'
-             f'<clipPath id="n"><rect x="0" y="70" width="{W}" height="132"/></clipPath>'
-             f'<clipPath id="r"><rect x="0" y="262" width="{W}" height="58"/></clipPath>'
+             f'<clipPath id="n"><rect x="0" y="34" width="{W}" height="138"/></clipPath>'
+             f'<clipPath id="r"><rect x="0" y="230" width="{W}" height="58"/></clipPath>'
              f'<path id="ring" d="M{bx - br} {by}a{br} {br} 0 1 1 {2 * br} 0a{br} {br} 0 1 1 {-2 * br} 0"/></defs>')
     b.append(f'<g clip-path="url(#p)"><rect width="{W}" height="{H}" fill="{c["bg"]}"/>')
 
-    # top row
-    b.append(up(.05, f'<text x="40" y="48" class="m" font-size="12.5" font-weight="500" letter-spacing="2" fill="{c["muted"]}">{e(HERO["kicker"])}</text>'))
-    pw = measure(HERO["place"], 12.5, 500, mono=True, spacing=2)
-    b.append(up(.1, f'<circle cx="{W - 54 - pw:.1f}" cy="44" r="4.5" fill="{c["lime"]}"/>'
-                    f'<circle cx="{W - 54 - pw:.1f}" cy="44" r="4.5" fill="none" stroke="{c["lime"]}" class="pg"/>'
-                    f'<text x="{W - 40}" y="48" text-anchor="end" class="m" font-size="12.5" font-weight="500" letter-spacing="2" fill="{c["muted"]}">{e(HERO["place"])}</text>'))
-
     # big name, rising out of a mask
     b.append(f'<g clip-path="url(#n)"><g style="animation:rise 1.1s {EASE} .15s both">'
-             f'<text x="34" y="184" font-size="106" font-weight="800" letter-spacing="-5" fill="{c["text"]}">'
+             f'<text x="34" y="152" font-size="106" font-weight="800" letter-spacing="-5" fill="{c["text"]}">'
              f'{e(HERO["name"])}<tspan fill="{c["lime"]}">.</tspan></text></g></g>')
 
     # "I love building."
     a, bword = HERO["love"]
-    b.append(up(.6, f'<text x="40" y="240" font-size="40" font-weight="500" letter-spacing="-1.4" fill="{c["muted"]}">'
+    b.append(up(.6, f'<text x="40" y="208" font-size="40" font-weight="500" letter-spacing="-1.4" fill="{c["muted"]}">'
                     f'{e(a)}<tspan fill="{c["text"]}">{e(bword)}</tspan></text>'))
 
     # "Currently building [rotating word]"
     now_w = measure(HERO["now"] + " ", 30, 500, spacing=-0.8)
-    b.append(up(.8, f'<text x="40" y="300" font-size="30" font-weight="500" letter-spacing="-.8" fill="{c["text"]}">{e(HERO["now"])}</text>'))
+    b.append(up(.8, f'<text x="40" y="268" font-size="30" font-weight="500" letter-spacing="-.8" fill="{c["text"]}">{e(HERO["now"])}</text>'))
     px, n = 40 + now_w + 4, len(HERO["rotating"])
     rot = []
     for k, word in enumerate(HERO["rotating"]):
@@ -262,11 +252,9 @@ def hero(c):
                    f"{a1:.1f}%,{a2:.1f}%{{opacity:1;transform:none}}"
                    f"{a3:.1f}%,100%{{opacity:0;transform:translateY(-44px)}}}}")
         rot.append(f'<g style="opacity:{1 if k == 0 else 0};animation:w{k} {n * 2.4:.1f}s {EASE} 1.4s infinite">'
-                   f'<rect x="{px:.1f}" y="268" width="{ww:.1f}" height="46" rx="10" fill="{c["lime"]}"/>'
-                   f'<text x="{px + 14:.1f}" y="301" font-size="28" font-weight="700" letter-spacing="-.6" fill="{c["onlime"]}">{e(word)}</text></g>')
+                   f'<rect x="{px:.1f}" y="236" width="{ww:.1f}" height="46" rx="10" fill="{c["lime"]}"/>'
+                   f'<text x="{px + 14:.1f}" y="269" font-size="28" font-weight="700" letter-spacing="-.6" fill="{c["onlime"]}">{e(word)}</text></g>')
     b.append(up(.9, f'<g clip-path="url(#r)">{"".join(rot)}</g>'))
-
-    b.append(up(1.05, f'<text x="40" y="358" class="m" font-size="12" font-weight="500" letter-spacing="1.6" fill="{c["faint"]}">{e(HERO["roles"])}</text>'))
 
     # spinning badge
     b.append(up(.6, f'<g style="transform-box:view-box;transform-origin:{bx}px {by}px;animation:spin 18s linear infinite">'
@@ -290,18 +278,16 @@ def hero(c):
              f'<g transform="translate(24 0)"><g style="animation:tick 26s linear infinite">{band}</g></g>')
     b.append("</g>")
     b.append(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="24" fill="none" stroke="{c["border"]}"/>')
-    label = ("I'm Marsley. I love building. Currently building Edyfra, Agent Preflight, at Codechi, always. "
-             "Frontend developer at Codechi, founder of Edyfra.")
+    label = "I'm Marsley. I love building. Currently building Edyfra, Agent Preflight, at Codechi, always."
     return svg(W, H, label, "".join(css), "".join(b))
 
 
-def section(c, num, title, note):
+def section(c, num, title):
     W, H = 880, 112
     tw = 70 + measure(title, 52, 800, spacing=-2.2)
     b = [up(0, f'<rect x="0" y="32" width="54" height="36" rx="9" fill="{c["lime"]}"/>'
                f'<text x="27" y="56" text-anchor="middle" class="m" font-size="15" font-weight="700" fill="{c["onlime"]}">{num}</text>'),
          up(.08, f'<text x="68" y="70" font-size="52" font-weight="800" letter-spacing="-2.2" fill="{c["text"]}">{e(title)}</text>'),
-         up(.16, f'<text x="{W}" y="66" text-anchor="end" class="m" font-size="13" letter-spacing="1" fill="{c["faint"]}">{e(note)}</text>'),
          f'<path d="M0 98.5H{W}" stroke="{c["border"]}"/>',
          f'<path d="M0 98.5H{tw:.0f}" stroke="{c["lime"]}" stroke-width="3" '
          f'style="--len:{tw:.0f};stroke-dasharray:{tw:.0f};animation:draw 1.2s {EASE} .3s both"/>']
@@ -363,7 +349,7 @@ def cta(c):
 
 
 def arch(c):
-    W, H = 880, 404
+    W, H = 880, 380
     body, css = [], ["@keyframes flow{to{stroke-dashoffset:-20}}"]
     flow = f'stroke="{c["faint"]}" stroke-width="1.4" fill="none" stroke-dasharray="4 6" style="animation:flow 1.2s linear infinite"'
 
@@ -389,8 +375,6 @@ def arch(c):
     body.append(box(bx, mid - bh / 2, bw, bh, ARCH_APP[0], ARCH_APP[1], accent="lime", d=0.2))
     for i, (t, dtl, col) in enumerate(ARCH_SERVICES):
         body.append(box(sx, sy + i * (sh + gap), sw, sh, t, [dtl], accent=col, d=0.3 + i * 0.08))
-    body.append(f'<text x="0" y="{H - 6}" class="m" font-size="11" fill="{c["faint"]}">'
-                f'edyfra / architecture · dashed lines are requests between services</text>')
     label = ("Edyfra architecture: students and tutors use a Next.js app on Vercel with Prisma, Resend and Web Push. "
              "It talks to Supabase (Postgres, Auth, row-level security), a FastAPI service on Railway for tutor "
              "matching and AI agents, Upstash Redis for rate limiting, Stream for video study rooms and chat, and "
@@ -462,8 +446,8 @@ def preflight(c):
 
 def jobs():
     yield "hero", hero
-    for name, (n, t, note) in SECTIONS.items():
-        yield f"section-{name}", lambda c, n=n, t=t, note=note: section(c, n, t, note)
+    for name, (n, t) in SECTIONS.items():
+        yield f"section-{name}", lambda c, n=n, t=t: section(c, n, t)
     for name, p in MAJOR.items():
         yield f"card-{name}", lambda c, p=p: major_card(c, p)
     for name, p in OTHER.items():
