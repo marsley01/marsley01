@@ -91,11 +91,11 @@ ARCH_SERVICES = [  # (title, detail, colour key)
 ]
 
 STACK = [
-    ("LANGUAGES", ["TypeScript", "Python", "SQL", "JavaScript"]),
+    ("LANGUAGES", ["TypeScript", "JavaScript", "Python", "Go", "SQL", "HTML", "CSS"]),
     ("FRONTEND", ["Next.js", "React", "Tailwind CSS", "Framer Motion", "GSAP", "Three.js"]),
     ("BACKEND", ["Node.js", "FastAPI", "Prisma", "Zod", "REST + webhooks"]),
     ("DATA", ["PostgreSQL", "Neon", "Supabase", "Redis", "RLS policies"]),
-    ("PAYMENTS & MESSAGING", ["Stream", "Resend", "Web Push"]),
+    ("MESSAGING", ["Stream", "Resend", "Web Push"]),
     ("INFRA", ["Vercel", "Cloudflare", "Google Cloud", "Railway", "GitHub Actions", "Linux"]),
 ]
 
