@@ -1,59 +1,39 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" alt="I'm Marsley. I love building. Currently building, always building." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" alt="I'm Marsley. I love building. Currently building Edyfra, Agent Preflight, at Codechi, always. Frontend developer at Codechi, founder of Edyfra." width="100%">
 </picture>
 
-## I'm Marsley.
+<br><br>
 
-I love building. Currently building, always building.
-
-By day I'm a frontend developer at [Codechi](https://codechi.net), a software studio in Nairobi. The rest of my time goes into Edyfra, my own study platform, and into open source tools like Agent Preflight. I like owning the whole thing, from the screen people tap on down to the database, the Python services and the M-Pesa payment.
-
-<br>
-
-## Major projects
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-major-dark.svg">
+  <img src="assets/section-major-light.svg" alt="01. Major projects" width="100%">
+</picture>
 
 <table>
 <tr>
-<td width="55%" valign="top">
-<a href="https://www.edyfra.online"><img src="assets/edyfra.webp" alt="Scrolling through the Edyfra homepage" width="100%"></a>
-</td>
-<td width="45%" valign="top">
-<p><code>01</code>&nbsp; <sub>EDTECH · FOUNDER · 2024 – NOW</sub></p>
-<h3>Edyfra</h3>
-<p>A study platform I started for Kenyan students, Form 1 to university: verified tutors, video study rooms, past papers and an AI study assistant. Won Best Project at a 2025 hackathon.</p>
-<p><code>Next.js</code> <code>FastAPI</code> <code>Postgres</code> <code>Redis</code> <code>M-Pesa</code></p>
-<p><a href="https://www.edyfra.online">edyfra.online ↗</a></p>
-</td>
+<td width="50%" valign="middle"><a href="https://www.edyfra.online"><img src="assets/edyfra.webp" alt="Scrolling through the Edyfra homepage" width="100%"></a></td>
+<td width="50%" valign="middle"><a href="https://www.edyfra.online"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-edyfra-dark.svg">
+  <img src="assets/card-edyfra-light.svg" alt="01 Edyfra. Founder, 2024 to now. A study platform for Kenyan students, Form 1 to university: verified tutors, video study rooms, past papers and an AI study assistant. Best Project at a 2025 hackathon." width="100%">
+</picture></a></td>
 </tr>
 <tr>
-<td width="55%" valign="top">
-<a href="https://github.com/marsley01/agent-preflight">
-<picture>
+<td width="50%" valign="middle"><a href="https://github.com/marsley01/agent-preflight"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-preflight-dark.svg">
+  <img src="assets/card-preflight-light.svg" alt="02 Agent Preflight. Creator, 2026. An open source CLI that checks a repo for the mistakes AI coding agents keep making." width="100%">
+</picture></a></td>
+<td width="50%" valign="middle"><a href="https://www.npmjs.com/package/@preflight-agent/cli"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/preflight-dark.svg">
   <img src="assets/preflight-light.svg" alt="Agent Preflight scanning a project and finding 3 issues" width="100%">
-</picture>
-</a>
-</td>
-<td width="45%" valign="top">
-<p><code>02</code>&nbsp; <sub>OPEN SOURCE · CLI · 2026</sub></p>
-<h3>Agent Preflight</h3>
-<p>An open source tool that checks a repo for the mistakes AI coding agents keep making: leaked keys, tables without RLS, unguarded routes, and payment webhooks that skip signature checks. Run it before you deploy.</p>
-<p><code>TypeScript</code> <code>Node.js</code> <code>npm</code></p>
-<p><a href="https://www.npmjs.com/package/@preflight-agent/cli">npm ↗</a> &nbsp;·&nbsp; <a href="https://github.com/marsley01/agent-preflight">code ↗</a></p>
-</td>
+</picture></a></td>
 </tr>
 <tr>
-<td width="55%" valign="top">
-<a href="https://codechi.net"><img src="assets/codechi.webp" alt="Scrolling through the Codechi homepage" width="100%"></a>
-</td>
-<td width="45%" valign="top">
-<p><code>03</code>&nbsp; <sub>SOFTWARE STUDIO · FRONTEND DEVELOPER</sub></p>
-<h3>Codechi</h3>
-<p>The software company I work for. A small Nairobi team that designs and builds web and mobile apps, M-Pesa payments and AI tools for businesses. I work on the frontend.</p>
-<p><code>Next.js</code> <code>React</code> <code>Tailwind CSS</code></p>
-<p><a href="https://codechi.net">codechi.net ↗</a></p>
-</td>
+<td width="50%" valign="middle"><a href="https://codechi.net"><img src="assets/codechi.webp" alt="Scrolling through the Codechi homepage" width="100%"></a></td>
+<td width="50%" valign="middle"><a href="https://codechi.net"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-codechi-dark.svg">
+  <img src="assets/card-codechi-light.svg" alt="03 Codechi. Frontend developer. The software company I work for: a small Nairobi team building web and mobile apps, M-Pesa payments and AI tools for businesses." width="100%">
+</picture></a></td>
 </tr>
 </table>
 
@@ -75,47 +55,58 @@ By day I'm a frontend developer at [Codechi](https://codechi.net), a software st
 
 <br>
 
-## Other projects
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-other-dark.svg">
+  <img src="assets/section-other-light.svg" alt="02. Other projects" width="100%">
+</picture>
 
 <table>
 <tr>
 <td width="33%" valign="top">
 <a href="https://trivokenya.store"><img src="assets/trivo.webp" alt="Scrolling through the Trivo Kenya store" width="100%"></a>
-<h3>Trivo Kenya</h3>
-<p>An online store for phones and laptops. Order on WhatsApp or check out and pay with M-Pesa or on delivery.</p>
-<p><a href="https://trivokenya.store">trivokenya.store ↗</a></p>
+<a href="https://trivokenya.store"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-trivo-dark.svg">
+  <img src="assets/card-trivo-light.svg" alt="Trivo Kenya. An online store for phones and laptops. Order on WhatsApp, or pay with M-Pesa or on delivery." width="100%">
+</picture></a>
 </td>
 <td width="33%" valign="top">
 <a href="https://munchify.co.ke"><img src="assets/munchify.webp" alt="Scrolling through the Munchify homepage" width="100%"></a>
-<h3>Munchify</h3>
-<p>Food, groceries and pharmacy essentials delivered around Maseno, paid with M-Pesa. I was part of the team that built it.</p>
-<p><a href="https://munchify.co.ke">munchify.co.ke ↗</a></p>
+<a href="https://munchify.co.ke"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-munchify-dark.svg">
+  <img src="assets/card-munchify-light.svg" alt="Munchify. Team member. Food, groceries and pharmacy essentials delivered around Maseno, paid with M-Pesa." width="100%">
+</picture></a>
 </td>
 <td width="33%" valign="top">
 <a href="https://cyzora.co.ke"><img src="assets/cyzora.webp" alt="Scrolling through the Cyzora homepage" width="100%"></a>
-<h3>Cyzora Pay</h3>
-<p>A payment gateway for Kenyan businesses. One integration covers M-Pesa and the other ways customers pay. I contribute to it.</p>
-<p><a href="https://cyzora.co.ke">cyzora.co.ke ↗</a></p>
+<a href="https://cyzora.co.ke"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-cyzora-dark.svg">
+  <img src="assets/card-cyzora-light.svg" alt="Cyzora Pay. Contributor. A payment gateway for Kenyan businesses. One integration covers M-Pesa and more." width="100%">
+</picture></a>
 </td>
 </tr>
 </table>
 
 <br>
 
-## What I work with
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-stack-dark.svg">
+  <img src="assets/section-stack-light.svg" alt="03. What I work with" width="100%">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
   <img src="assets/stack-light.svg" alt="Languages: TypeScript, Python, SQL, JavaScript. Frontend: Next.js, React, Tailwind CSS, Framer Motion, GSAP, Three.js. Backend: Node.js, FastAPI, Prisma, Zod. Data: PostgreSQL, Supabase, Redis. Payments and messaging: M-Pesa Daraja, Stream, Resend, Web Push. Infra: Vercel, Cloudflare Workers, Railway, GitHub Actions, Linux." width="100%">
 </picture>
 
-<br>
+<br><br>
 
-## Want to know more?
+<a href="https://www.marsleymash.space"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cta-dark.svg">
+  <img src="assets/cta-light.svg" alt="Want to know more? marsleymash.space. More projects, and how to reach me." width="100%">
+</picture></a>
 
-Everything else, with more projects and how to reach me, is on my site: **[marsleymash.space ↗](https://www.marsleymash.space)**
-
-<p>
-  <a href="https://ke.linkedin.com/in/marsley-anunda-840ab82b0">LinkedIn ↗</a> &nbsp;·&nbsp;
-  <a href="https://x.com/marsleymash">X ↗</a>
+<p align="center">
+  <a href="https://www.marsleymash.space">marsleymash.space</a> &nbsp;·&nbsp;
+  <a href="https://ke.linkedin.com/in/marsley-anunda-840ab82b0">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://x.com/marsleymash">X</a>
 </p>
